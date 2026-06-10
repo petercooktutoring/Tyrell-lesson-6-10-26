@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Lesson 2 - Student Copy</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sky: #e8f4fd;
+    --blue: #2a7fc1;
+    --blue-light: #5ba8e0;
+    --yellow: #ffd740;
+    --green: #4caf82;
+    --orange: #f4874b;
+    --red: #e05c5c;
+    --ink: #1e2a38;
+    --soft: #f7f9fc;
+    --border: #c8dcea;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--sky);
+    color: var(--ink);
+    padding: 32px 20px 60px;
+    min-height: 100vh;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1a3a2a, #2a6040);
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+  }
+  .header-icon { font-size: 52px; }
+  .header-text h1 {
+    font-family: 'Architects Daughter', cursive;
+    font-size: 1.9rem;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .header-text p { color: rgba(255,255,255,0.82); font-size: 0.95rem; margin-top: 4px; }
+
+  .name-row {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 2px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .name-row label { font-weight: 700; font-size: 1rem; white-space: nowrap; }
+  .name-row .line {
+    flex: 1;
+    border: none;
+    border-bottom: 2px dashed var(--blue-light);
+    outline: none;
+    font-family: 'Architects Daughter', cursive;
+    font-size: 1.1rem;
+    padding: 4px 8px;
+    background: transparent;
+    min-width: 120px;
+  }
+
+  .section {
+    background: #fff;
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 24px;
+    border: 2px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+  }
+  .label-blue   { background: var(--blue);   color: #fff; }
+  .label-green  { background: var(--green);  color: #fff; }
+  .label-orange { background: var(--orange); color: #fff; }
+  .label-red    { background: var(--red);    color: #fff; }
+  .label-yellow { background: var(--yellow); color: var(--ink); }
+
+  .section h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+  .section .instructions {
+    font-size: 0.9rem;
+    color: #5a6a7a;
+    margin-bottom: 18px;
+    line-height: 1.55;
+    font-style: italic;
+  }
+
+  /* MINI LESSON VISUAL */
+  .mini-lesson {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 0;
+  }
+  .ml-card {
+    border-radius: 16px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .ml-card.main-idea { background: var(--blue); color: #fff; }
+  .ml-card.detail    { background: var(--green); color: #fff; }
+  .ml-icon { font-size: 36px; margin-bottom: 10px; }
+  .ml-card h3 {
+    font-family: 'Architects Daughter', cursive;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .ml-card p { font-size: 0.85rem; line-height: 1.5; opacity: 0.92; }
+  .ml-example {
+    grid-column: 1 / -1;
+    background: #fffbea;
+    border: 2px solid var(--yellow);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .ml-example p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  .ml-example .ex-main { color: var(--blue); font-weight: 800; }
+  .ml-example .ex-detail { color: var(--green); font-weight: 700; }
+
+  /* PASSAGE */
+  .passage-wrap { position: relative; }
+  .passage-illustration {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    background: #1a3a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+  }
+  .passage-illustration svg { width: 100%; max-height: 200px; }
+
+  .passage-mid-illustration {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 16px 0;
+    background: #e8f4f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+  }
+  .passage-mid-illustration svg { width: 100%; max-height: 160px; }
+
+  .passage-box {
+    background: var(--soft);
+    border-left: 5px solid #2a6040;
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-size: 1.05rem;
+    line-height: 1.9;
+  }
+  .passage-box p { margin-bottom: 12px; }
+  .passage-box p:last-child { margin-bottom: 0; }
+
+  /* QUESTIONS */
+  .q-block { margin-bottom: 26px; }
+  .q-block:last-child { margin-bottom: 0; }
+  .q-num {
+    display: inline-block;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-align: center;
+    line-height: 26px;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+  .q-text { font-weight: 700; font-size: 1rem; margin-bottom: 10px; display: flex; align-items: flex-start; }
+  .q-text span { padding-top: 3px; }
+  .answer-lines { display: flex; flex-direction: column; gap: 10px; margin-left: 34px; }
+  .answer-line {
+    border: none;
+    border-bottom: 2px dashed var(--border);
+    background: transparent;
+    outline: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    padding: 4px 0;
+    width: 100%;
+  }
+  .evidence-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-left: 34px;
+    margin-bottom: 4px;
+    margin-top: 10px;
+  }
+  .evidence-starter {
+    margin-left: 34px;
+    font-style: italic;
+    color: #7a8a9a;
+    font-size: 0.88rem;
+    margin-bottom: 6px;
+  }
+
+  /* GRAPHIC ORGANIZER */
+  .go-intro {
+    background: #f0faf5;
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .go-intro strong { color: #2a7050; }
+  .go-wrap { display: flex; flex-direction: column; align-items: center; }
+  .go-main {
+    background: var(--blue);
+    color: #fff;
+    border-radius: 14px;
+    padding: 14px 20px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+  }
+  .go-main label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .go-main textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    padding: 8px 10px;
+    outline: none;
+    resize: none;
+    min-height: 56px;
+  }
+  .go-main textarea::placeholder { color: rgba(255,255,255,0.55); }
+  .go-connector { width: 2px; height: 24px; background: var(--blue-light); }
+  .go-line-wrap {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    height: 24px;
+  }
+  .go-line-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 16.5%;
+    right: 16.5%;
+    border-top: 2px solid var(--blue-light);
+  }
+  .go-line-wrap .vert { width: 2px; height: 100%; background: var(--blue-light); }
+  .go-details { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; width: 100%; }
+  .go-detail-box { border: 2px solid var(--blue-light); border-radius: 12px; padding: 12px; }
+  .go-detail-box label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--blue);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .go-detail-box textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 2px dashed var(--border);
+    background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    outline: none;
+    resize: none;
+    min-height: 64px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* WRITING */
+  .writing-box { background: var(--soft); border-radius: 12px; padding: 18px; margin-top: 6px; }
+  .starter {
+    font-weight: 700;
+    color: var(--blue);
+    font-size: 1rem;
+    margin-bottom: 12px;
+    font-family: 'Architects Daughter', cursive;
+  }
+  .writing-lines { display: flex; flex-direction: column; gap: 12px; }
+  .writing-line {
+    border: none;
+    border-bottom: 2px solid var(--border);
+    background: transparent;
+    outline: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    padding: 4px 0;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-icon">🦁</div>
+  <div class="header-text">
+    <h1>Reading Lesson</h1>
+    <p>Do your best - there are no wrong answers here!</p>
+  </div>
+</div>
+
+<div class="name-row">
+  <label>My Name:</label>
+  <input class="line" type="text" placeholder="____________________________">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <label>Date:</label>
+    <input class="line" type="text" placeholder="_______________" style="min-width:80px;max-width:140px;">
+  </div>
+</div>
+
+<!-- MINI LESSON -->
+<div class="section">
+  <div class="section-label label-yellow">💡 Before We Start</div>
+  <h2>Main Idea vs. Details</h2>
+
+  <div class="mini-lesson">
+    <div class="ml-card main-idea">
+      <div class="ml-icon">⭐</div>
+      <h3>Main Idea</h3>
+      <p>What is the whole story mostly about? One big idea.</p>
+    </div>
+    <div class="ml-card detail">
+      <div class="ml-icon">🔹</div>
+      <h3>Detail</h3>
+      <p>A small fact from the story. There are many details!</p>
+    </div>
+    <div class="ml-example">
+      <p>📖 <strong>Story:</strong> A boy who loves soccer</p>
+      <p><span class="ex-main">⭐ Main idea:</span> A boy loves playing soccer.</p>
+      <p><span class="ex-detail">🔹 Detail:</span> He practices every day.</p>
+      <p><span class="ex-detail">🔹 Detail:</span> He scores lots of goals.</p>
+      <p><span class="ex-detail">🔹 Detail:</span> He plays on a team.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PASSAGE -->
+<div class="section">
+  <div class="section-label label-blue">📖 Part 1</div>
+  <h2>Read the Story</h2>
+  <p class="instructions">Read this story out loud. Take your time with each sentence.</p>
+
+  <!-- Top illustration: lion on savanna at night with storm clouds -->
+  <div class="passage-illustration">
+    <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sky -->
+      <rect width="600" height="200" fill="#1a2a1a"/>
+      <!-- Stars -->
+      <circle cx="50" cy="20" r="1.5" fill="#fff" opacity="0.8"/>
+      <circle cx="120" cy="35" r="1" fill="#fff" opacity="0.6"/>
+      <circle cx="200" cy="15" r="1.5" fill="#fff" opacity="0.9"/>
+      <circle cx="520" cy="25" r="1" fill="#fff" opacity="0.7"/>
+      <circle cx="560" cy="10" r="1.5" fill="#fff" opacity="0.8"/>
+      <!-- Storm clouds -->
+      <ellipse cx="420" cy="50" rx="100" ry="40" fill="#3a3a4a"/>
+      <ellipse cx="370" cy="60" rx="80" ry="35" fill="#4a4a5a"/>
+      <ellipse cx="480" cy="55" rx="70" ry="30" fill="#3a3a4a"/>
+      <!-- Lightning -->
+      <polyline points="440,80 430,105 445,105 432,130" stroke="#ffd740" stroke-width="2.5" fill="none"/>
+      <!-- Ground -->
+      <rect x="0" y="155" width="600" height="45" fill="#2a4a1a"/>
+      <!-- Grass tufts -->
+      <line x1="30" y1="155" x2="25" y2="140" stroke="#3a6a2a" stroke-width="2"/>
+      <line x1="35" y1="155" x2="38" y2="139" stroke="#3a6a2a" stroke-width="2"/>
+      <line x1="150" y1="155" x2="145" y2="142" stroke="#3a6a2a" stroke-width="2"/>
+      <line x1="155" y1="155" x2="158" y2="141" stroke="#3a6a2a" stroke-width="2"/>
+      <line x1="300" y1="155" x2="295" y2="143" stroke="#3a6a2a" stroke-width="2"/>
+      <line x1="550" y1="155" x2="545" y2="141" stroke="#3a6a2a" stroke-width="2"/>
+      <!-- Baobab tree -->
+      <rect x="80" y="90" width="18" height="65" fill="#5a3a1a"/>
+      <ellipse cx="89" cy="88" rx="35" ry="28" fill="#2a5a1a"/>
+      <ellipse cx="75" cy="95" rx="20" ry="16" fill="#3a6a2a"/>
+      <ellipse cx="105" cy="92" rx="22" ry="17" fill="#2a5a1a"/>
+      <!-- Lion hiding behind tree -->
+      <!-- Body -->
+      <ellipse cx="110" cy="148" rx="22" ry="14" fill="#c8882a"/>
+      <!-- Head -->
+      <circle cx="130" cy="138" r="14" fill="#c8882a"/>
+      <!-- Mane -->
+      <circle cx="130" cy="138" r="18" fill="#8a5a10" opacity="0.7"/>
+      <circle cx="130" cy="138" r="14" fill="#c8882a"/>
+      <!-- Ears (flat) -->
+      <ellipse cx="120" cy="126" rx="5" ry="3" fill="#c8882a"/>
+      <ellipse cx="140" cy="126" rx="5" ry="3" fill="#c8882a"/>
+      <!-- Eyes closed -->
+      <path d="M124 137 Q127 135 130 137" stroke="#5a3a10" stroke-width="1.5" fill="none"/>
+      <path d="M130 137 Q133 135 136 137" stroke="#5a3a10" stroke-width="1.5" fill="none"/>
+      <!-- Tail -->
+      <path d="M88 148 Q70 140 65 150" stroke="#c8882a" stroke-width="3" fill="none"/>
+      <ellipse cx="63" cy="152" rx="5" ry="4" fill="#8a5a10"/>
+      <!-- Zebra in distance -->
+      <ellipse cx="520" cy="150" rx="18" ry="10" fill="#f0f0f0"/>
+      <rect x="515" y="145" width="8" height="12" fill="#f0f0f0"/>
+      <!-- Zebra stripes -->
+      <line x1="516" y1="145" x2="514" y2="157" stroke="#333" stroke-width="1.5"/>
+      <line x1="520" y1="144" x2="519" y2="157" stroke="#333" stroke-width="1.5"/>
+      <line x1="524" y1="145" x2="523" y2="157" stroke="#333" stroke-width="1.5"/>
+      <!-- Zebra head -->
+      <circle cx="510" cy="143" r="7" fill="#f0f0f0"/>
+      <line x1="506" y1="140" x2="504" y2="136" stroke="#333" stroke-width="1.5"/>
+      <line x1="514" y1="140" x2="516" y2="136" stroke="#333" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="passage-box">
+    <p><strong>The Lion Who Was Afraid of Thunder</strong></p>
+    <p>Everyone in the savanna knew that Kibo was the bravest lion around. He had chased away hyenas, crossed wide rivers, and climbed the tallest rocky hills without fear.</p>
+    <p>But there was one thing that made Kibo freeze: thunder.</p>
+    <p>Every time dark clouds rolled in and the sky began to rumble, Kibo would hide behind the biggest baobab tree he could find. He would press his ears flat and squeeze his eyes shut until it was over.</p>
+
+    <!-- Mid illustration: Zola and Kibo sitting together -->
+    <div class="passage-mid-illustration">
+      <svg viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sky with lighter storm -->
+        <rect width="600" height="160" fill="#c8dce8"/>
+        <!-- Clouds lighter now -->
+        <ellipse cx="300" cy="40" rx="120" ry="35" fill="#b0c0d0"/>
+        <ellipse cx="250" cy="48" rx="80" ry="28" fill="#c0d0e0"/>
+        <ellipse cx="360" cy="45" rx="90" ry="30" fill="#b0c0d0"/>
+        <!-- Ground -->
+        <rect x="0" y="120" width="600" height="40" fill="#7aaa4a"/>
+        <!-- Grass -->
+        <line x1="80" y1="120" x2="76" y2="108" stroke="#5a8a3a" stroke-width="2"/>
+        <line x1="85" y1="120" x2="88" y2="107" stroke="#5a8a3a" stroke-width="2"/>
+        <line x1="500" y1="120" x2="496" y2="109" stroke="#5a8a3a" stroke-width="2"/>
+        <!-- Lion Kibo sitting - eyes OPEN this time -->
+        <ellipse cx="260" cy="118" rx="25" ry="16" fill="#c8882a"/>
+        <circle cx="280" cy="106" r="16" fill="#c8882a"/>
+        <circle cx="280" cy="106" r="20" fill="#8a5a10" opacity="0.6"/>
+        <circle cx="280" cy="106" r="16" fill="#c8882a"/>
+        <ellipse cx="270" cy="94" rx="5" ry="3" fill="#c8882a"/>
+        <ellipse cx="290" cy="94" rx="5" ry="3" fill="#c8882a"/>
+        <!-- Eyes OPEN -->
+        <circle cx="275" cy="105" r="3" fill="#3a2a10"/>
+        <circle cx="285" cy="105" r="3" fill="#3a2a10"/>
+        <circle cx="276" cy="104" r="1" fill="#fff"/>
+        <circle cx="286" cy="104" r="1" fill="#fff"/>
+        <!-- Lion tail -->
+        <path d="M235 118 Q215 108 210 118" stroke="#c8882a" stroke-width="3" fill="none"/>
+        <ellipse cx="208" cy="120" rx="6" ry="4" fill="#8a5a10"/>
+        <!-- Zebra Zola sitting beside -->
+        <ellipse cx="340" cy="120" rx="22" ry="13" fill="#f0f0f0"/>
+        <rect x="330" y="110" width="10" height="16" fill="#f0f0f0"/>
+        <!-- Zebra stripes body -->
+        <line x1="325" y1="112" x2="322" y2="128" stroke="#333" stroke-width="1.5"/>
+        <line x1="332" y1="110" x2="330" y2="126" stroke="#333" stroke-width="1.5"/>
+        <line x1="339" y1="110" x2="338" y2="124" stroke="#333" stroke-width="1.5"/>
+        <line x1="346" y1="111" x2="345" y2="125" stroke="#333" stroke-width="1.5"/>
+        <!-- Zebra head -->
+        <ellipse cx="320" cy="108" rx="10" ry="9" fill="#f0f0f0"/>
+        <line x1="314" y1="103" x2="312" y2="97" stroke="#333" stroke-width="2"/>
+        <line x1="322" y1="102" x2="324" y2="96" stroke="#333" stroke-width="2"/>
+        <!-- Zebra face stripes -->
+        <line x1="315" y1="105" x2="313" y2="112" stroke="#333" stroke-width="1"/>
+        <line x1="320" y1="104" x2="319" y2="111" stroke="#333" stroke-width="1"/>
+        <!-- Speech bubble -->
+        <ellipse cx="390" cy="70" rx="90" ry="35" fill="#fff" stroke="#ccc" stroke-width="1.5"/>
+        <polygon points="350,90 340,105 360,88" fill="#fff" stroke="#ccc" stroke-width="1"/>
+        <text x="320" y="62" font-family="Nunito, sans-serif" font-size="11" fill="#333" font-weight="700">Being scared doesn't</text>
+        <text x="325" y="78" font-family="Nunito, sans-serif" font-size="11" fill="#333" font-weight="700">mean you're not brave.</text>
+      </svg>
+    </div>
+
+    <p>One afternoon, a young zebra named Zola saw Kibo hiding during a storm. She walked over and sat beside him.</p>
+    <p>"I get scared sometimes too," Zola said quietly. "But my mom told me that thunder is just the clouds bumping into each other. It can't hurt you."</p>
+    <p>Kibo opened one eye. "Really?"</p>
+    <p>"Really," said Zola. "And being scared doesn't mean you're not brave. It just means you're being honest."</p>
+    <p>The thunder rumbled again. This time, Kibo didn't squeeze his eyes shut. He kept them open and watched the clouds roll by. It still felt scary. But with Zola beside him, it felt a little easier.</p>
+    <p>From that day on, Kibo and Zola always watched the storms together.</p>
+  </div>
+</div>
+
+<!-- QUESTIONS -->
+<div class="section">
+  <div class="section-label label-orange">🔍 Part 2</div>
+  <h2>Answer the Questions</h2>
+  <p class="instructions">Use the story to answer each question. Write in full sentences. After each answer, find the part of the story that helped you answer it.</p>
+
+  <div class="q-block">
+    <div class="q-text"><span class="q-num">1</span><span>What is Kibo afraid of? How does the story show this?</span></div>
+    <div class="answer-lines">
+      <input class="answer-line" type="text">
+      <input class="answer-line" type="text">
+    </div>
+    <div class="evidence-tag">Find it in the story!</div>
+    <div class="evidence-starter">I know this because the story says...</div>
+    <div class="answer-lines">
+      <input class="answer-line" type="text">
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-text"><span class="q-num">2</span><span>What does Zola tell Kibo about thunder?</span></div>
+    <div class="answer-lines">
+      <input class="answer-line" type="text">
+      <input class="answer-line" type="text">
+    </div>
+    <div class="evidence-tag">Find it in the story!</div>
+    <div class="evidence-starter">In the story it says...</div>
+    <div class="answer-lines">
+      <input class="answer-line" type="text">
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-text"><span class="q-num">3</span><span>What does Zola mean when she says "being scared doesn't mean you're not brave"?</span></div>
+    <div class="answer-lines">
+      <input class="answer-line" type="text">
+      <input class="answer-line" type="text">
+      <input class="answer-line" type="text">
+    </div>
+    <div class="evidence-tag">Find it in the story!</div>
+    <div class="evidence-starter">I think this means...</div>
+    <div class="answer-lines">
+      <input class="answer-line" type="text">
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-text"><span class="q-num">4</span><span>How does Kibo change from the beginning of the story to the end?</span></div>
+    <div class="answer-lines">
+      <input class="answer-line" type="text">
+      <input class="answer-line" type="text">
+    </div>
+    <div class="evidence-tag">Find it in the story!</div>
+    <div class="evidence-starter">At the beginning the story says... but at the end it says...</div>
+    <div class="answer-lines">
+      <input class="answer-line" type="text">
+    </div>
+  </div>
+</div>
+
+<!-- GRAPHIC ORGANIZER -->
+<div class="section">
+  <div class="section-label label-green">🗂️ Part 3</div>
+  <h2>Main Idea and Details</h2>
+
+  <div class="go-intro">
+    Remember: <strong>Main idea</strong> = what the whole story is mostly about. <strong>Details</strong> = small facts from the story. Look back at the story if you need help!
+  </div>
+
+  <div class="go-wrap">
+    <div class="go-main">
+      <label>⭐ Main Idea - What is this story mostly about?</label>
+      <textarea placeholder="Write the main idea here..."></textarea>
+    </div>
+    <div class="go-connector"></div>
+    <div class="go-line-wrap">
+      <div class="vert"></div>
+      <div class="vert"></div>
+      <div class="vert"></div>
+    </div>
+    <div class="go-details">
+      <div class="go-detail-box">
+        <label>Detail 1</label>
+        <textarea placeholder="A detail from the story..."></textarea>
+      </div>
+      <div class="go-detail-box">
+        <label>Detail 2</label>
+        <textarea placeholder="Another detail..."></textarea>
+      </div>
+      <div class="go-detail-box">
+        <label>Detail 3</label>
+        <textarea placeholder="One more detail..."></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WRITING -->
+<div class="section">
+  <div class="section-label label-red">✏️ Part 4</div>
+  <h2>Write Your Answer</h2>
+  <p class="instructions">Answer this question in 2-3 sentences. Use words from the story!</p>
+  <div class="writing-box">
+    <div class="starter">How does Zola help Kibo? Use the story to explain.</div>
+    <div class="writing-lines">
+      <input class="writing-line" type="text" placeholder="Zola helps Kibo by...">
+      <input class="writing-line" type="text">
+      <input class="writing-line" type="text">
+      <input class="writing-line" type="text">
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
